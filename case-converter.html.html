@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - Convert Text Case Online | TextUtils Pro</title>
+    <meta name="description" content="Free online case converter tool. Convert text between uppercase, lowercase, title case, sentence case and more. Instant results.">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D7L99LYLEL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D7L99LYLEL');
+</script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowToTool",
+        "name": "Case Converter",
+        "description": "Convert text between different cases like uppercase, lowercase, and title case",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "text": "Paste or type your text in the input box"
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Click on desired case conversion button"
+            },
+            {
+                "@type": "HowToStep",
+                "text": "Copy the converted text from the output box"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">📝</span>
+                    TextUtils Pro
+                </a>
+                <div class="nav-controls">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="tool-hero">
+            <div class="container">
+                <h1>Case Converter</h1>
+                <p>Convert text between uppercase, lowercase, title case, and more with one click</p>
+            </div>
+        </section>
+
+        <section class="tool-section">
+            <div class="container">
+                <div class="tool-container">
+                    <div class="input-section">
+                        <textarea 
+                            id="textInput" 
+                            placeholder="Type or paste your text here to convert..." 
+                            rows="6"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="controls-section">
+                        <div class="case-buttons">
+                            <button class="case-btn active" data-case="upper">UPPERCASE</button>
+                            <button class="case-btn" data-case="lower">lowercase</button>
+                            <button class="case-btn" data-case="title">Title Case</button>
+                            <button class="case-btn" data-case="sentence">Sentence case</button>
+                            <button class="case-btn" data-case="camel">camelCase</button>
+                            <button class="case-btn" data-case="pascal">PascalCase</button>
+                            <button class="case-btn" data-case="snake">snake_case</button>
+                            <button class="case-btn" data-case="kebab">kebab-case</button>
+                        </div>
+                    </div>
+
+                    <div class="output-section">
+                        <textarea 
+                            id="textOutput" 
+                            placeholder="Converted text will appear here..." 
+                            rows="6"
+                            readonly
+                        ></textarea>
+                        <button class="copy-btn" id="copyBtn">Copy Text</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seo-section">
+            <div class="container">
+                <article class="seo-content">
+                    <h2>What is a Case Converter?</h2>
+                    <p>A case converter is a tool that transforms text between different capitalization styles. It's incredibly useful for programmers, writers, and anyone who needs to format text consistently across different platforms and applications.</p>
+                    
+                    <h2>Available Case Conversions</h2>
+                    <ul>
+                        <li><strong>UPPERCASE</strong> - Converts all letters to capital letters</li>
+                        <li><strong>lowercase</strong> - Converts all letters to small letters</li>
+                        <li><strong>Title Case</strong> - Capitalizes the first letter of each word</li>
+                        <li><strong>Sentence case</strong> - Capitalizes only the first letter of sentences</li>
+                        <li><strong>camelCase</strong> - Removes spaces and capitalizes each word except the first</li>
+                        <li><strong>PascalCase</strong> - Removes spaces and capitalizes each word including the first</li>
+                        <li><strong>snake_case</strong> - Replaces spaces with underscores and uses lowercase</li>
+                        <li><strong>kebab-case</strong> - Replaces spaces with hyphens and uses lowercase</li>
+                    </ul>
+
+                    <h2>How to Use Our Case Converter</h2>
+                    <ol>
+                        <li>Type or paste your text into the input box</li>
+                        <li>Click on your desired case conversion button</li>
+                        <li>View the converted text in the output box</li>
+                        <li>Copy the result with the copy button</li>
+                    </ol>
+
+                    <h2>FAQs</h2>
+                    <div class="faq">
+                        <h3>Is there a character limit?</h3>
+                        <p>No, you can convert text of any length. The tool works entirely in your browser.</p>
+                        
+                        <h3>Does it work with special characters?</h3>
+                        <p>Yes, special characters and numbers remain unchanged during conversion.</p>
+                        
+                        <h3>Can I convert code snippets?</h3>
+                        <p>Absolutely! This tool is perfect for converting variable names and code formatting.</p>
+                    </div>
+
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+                        <div class="tools-list">
+                            <a href="character-counter.html" class="tool-link">Character Counter</a>
+                            <a href="word-counter.html" class="tool-link">Word Counter</a>
+                            <a href="../index.html" class="tool-link">All Text Tools</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TextUtils Pro</h4>
+                    <p>Free online text tools for developers, writers, and students.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../blog">Blog</a></li>
+                        <li><a href="../index.html">All Tools</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TextUtils Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        class CaseConverter {
+            constructor() {
+                this.textInput = document.getElementById('textInput');
+                this.textOutput = document.getElementById('textOutput');
+                this.copyBtn = document.getElementById('copyBtn');
+                this.caseButtons = document.querySelectorAll('.case-btn');
+                this.init();
+            }
+
+            init() {
+                this.textInput.addEventListener('input', () => this.convertText('upper'));
+                this.copyBtn.addEventListener('click', () => this.copyText());
+                this.caseButtons.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.caseButtons.forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.convertText(e.target.dataset.case);
+                    });
+                });
+                
+                // Convert on initial load if there's text
+                if (this.textInput.value) {
+                    this.convertText('upper');
+                }
+            }
+
+            convertText(caseType) {
+                const text = this.textInput.value;
+                let converted = '';
+
+                switch(caseType) {
+                    case 'upper':
+                        converted = text.toUpperCase();
+                        break;
+                    case 'lower':
+                        converted = text.toLowerCase();
+                        break;
+                    case 'title':
+                        converted = text.toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
+                        break;
+                    case 'sentence':
+                        converted = text.toLowerCase().replace(/(^\s*|[.!?]\s+)\w/g, l => l.toUpperCase());
+                        break;
+                    case 'camel':
+                        converted = text.toLowerCase()
+                            .replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+                            .replace(/[^a-zA-Z0-9]/g, '');
+                        converted = converted.charAt(0).toLowerCase() + converted.slice(1);
+                        break;
+                    case 'pascal':
+                        converted = text.toLowerCase()
+                            .replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+                            .replace(/[^a-zA-Z0-9]/g, '');
+                        converted = converted.charAt(0).toUpperCase() + converted.slice(1);
+                        break;
+                    case 'snake':
+                        converted = text.toLowerCase().replace(/\s+/g, '_');
+                        break;
+                    case 'kebab':
+                        converted = text.toLowerCase().replace(/\s+/g, '-');
+                        break;
+                }
+
+                this.textOutput.value = converted;
+            }
+
+            copyText() {
+                this.textOutput.select();
+                document.execCommand('copy');
+                this.copyBtn.textContent = 'Copied!';
+                setTimeout(() => {
+                    this.copyBtn.textContent = 'Copy Text';
+                }, 2000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new CaseConverter();
+        });
+    </script>
+
+    <style>
+        .tool-hero {
+            padding: 3rem 0;
+            text-align: center;
+            background: var(--surface-color);
+        }
+
+        .tool-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-section {
+            padding: 2rem 0;
+        }
+
+        .tool-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #textInput, #textOutput {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--background-color);
+            color: var(--text-primary);
+            resize: vertical;
+            transition: var(--transition);
+        }
+
+        #textInput:focus, #textOutput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        #textOutput {
+            background: var(--surface-color);
+        }
+
+        .controls-section {
+            margin: 1.5rem 0;
+        }
+
+        .case-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .case-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--text-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .case-btn:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .case-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .output-section {
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .seo-section {
+            padding: 3rem 0;
+            background: var(--surface-color);
+        }
+
+        .seo-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .seo-content h2 {
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .seo-content h3 {
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .faq {
+            margin: 2rem 0;
+        }
+
+        .related-tools {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tools-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tool-link {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tool-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</body>
+</html>

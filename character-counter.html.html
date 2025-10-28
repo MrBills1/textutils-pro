@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter - Count Characters & Words Online | TextUtils Pro</title>
+    <meta name="description" content="Free online character counter tool. Count characters, words, sentences, and paragraphs in real-time. Perfect for writers, students, and social media managers.">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D7L99LYLEL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D7L99LYLEL');
+</script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowToTool",
+        "name": "Character Counter",
+        "description": "Count characters and words in text",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "text": "Paste or type your text in the input box"
+            },
+            {
+                "@type": "HowToStep",
+                "text": "View real-time character and word counts"
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="../index.html" class="logo">
+                    <span class="logo-icon">📝</span>
+                    TextUtils Pro
+                </a>
+                <div class="nav-controls">
+                    <button class="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="tool-hero">
+            <div class="container">
+                <h1>Character Counter</h1>
+                <p>Count characters, words, sentences, and paragraphs in real-time</p>
+            </div>
+        </section>
+
+        <section class="tool-section">
+            <div class="container">
+                <div class="tool-container">
+                    <div class="input-section">
+                        <textarea 
+                            id="textInput" 
+                            placeholder="Start typing or paste your text here..." 
+                            rows="8"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="results-section">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value" id="charCount">0</div>
+                                <div class="stat-label">Characters</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="wordCount">0</div>
+                                <div class="stat-label">Words</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="sentenceCount">0</div>
+                                <div class="stat-label">Sentences</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value" id="paragraphCount">0</div>
+                                <div class="stat-label">Paragraphs</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="seo-section">
+            <div class="container">
+                <article class="seo-content">
+                    <h2>What is a Character Counter?</h2>
+                    <p>A character counter is an online tool that calculates the number of characters, words, sentences, and paragraphs in a given text. It's essential for writers, students, social media managers, and anyone who needs to meet specific length requirements.</p>
+                    
+                    <h2>How to Use Our Character Counter</h2>
+                    <ol>
+                        <li>Type or paste your text into the input box above</li>
+                        <li>View real-time statistics including character count, word count, and more</li>
+                        <li>Use the results to optimize your content for specific platforms</li>
+                    </ol>
+
+                    <h2>FAQs</h2>
+                    <div class="faq">
+                        <h3>Does the counter include spaces?</h3>
+                        <p>Yes, our character count includes spaces. You can see both with and without spaces in the detailed statistics.</p>
+                        
+                        <h3>Is there a limit to the text length?</h3>
+                        <p>No, you can count characters for texts of any length. The tool works entirely in your browser.</p>
+                        
+                        <h3>Is my text stored anywhere?</h3>
+                        <p>No, all processing happens locally in your browser. Your text is never sent to our servers.</p>
+                    </div>
+
+                    <div class="related-tools">
+                        <h3>Related Tools</h3>
+                        <div class="tools-list">
+                            <a href="word-counter.html" class="tool-link">Word Counter</a>
+                            <a href="case-converter.html" class="tool-link">Case Converter</a>
+                            <a href="../index.html" class="tool-link">All Text Tools</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TextUtils Pro</h4>
+                    <p>Free online text tools for developers, writers, and students.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="../terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../blog">Blog</a></li>
+                        <li><a href="../index.html">All Tools</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TextUtils Pro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        class CharacterCounter {
+            constructor() {
+                this.textInput = document.getElementById('textInput');
+                this.init();
+            }
+
+            init() {
+                this.textInput.addEventListener('input', () => this.updateCounts());
+                this.updateCounts(); // Initialize counts
+            }
+
+            updateCounts() {
+                const text = this.textInput.value;
+                
+                // Character count (with and without spaces)
+                const charCount = text.length;
+                const charCountNoSpaces = text.replace(/\s/g, '').length;
+                
+                // Word count
+                const words = text.trim() ? text.trim().split(/\s+/) : [];
+                const wordCount = words.length;
+                
+                // Sentence count
+                const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
+                const sentenceCount = sentences.length;
+                
+                // Paragraph count
+                const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0);
+                const paragraphCount = paragraphs.length;
+
+                // Update UI
+                document.getElementById('charCount').textContent = 
+                    `${charCount} (${charCountNoSpaces} no spaces)`;
+                document.getElementById('wordCount').textContent = wordCount;
+                document.getElementById('sentenceCount').textContent = sentenceCount;
+                document.getElementById('paragraphCount').textContent = paragraphCount;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            new CharacterCounter();
+        });
+    </script>
+
+    <style>
+        .tool-hero {
+            padding: 3rem 0;
+            text-align: center;
+            background: var(--surface-color);
+        }
+
+        .tool-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-section {
+            padding: 2rem 0;
+        }
+
+        .tool-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        #textInput {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--background-color);
+            color: var(--text-primary);
+            resize: vertical;
+            transition: var(--transition);
+        }
+
+        #textInput:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .results-section {
+            margin-top: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .seo-section {
+            padding: 3rem 0;
+            background: var(--surface-color);
+        }
+
+        .seo-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .seo-content h2 {
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        .seo-content h3 {
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .faq {
+            margin: 2rem 0;
+        }
+
+        .related-tools {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .tools-list {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .tool-link {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tool-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</body>
+</html>
